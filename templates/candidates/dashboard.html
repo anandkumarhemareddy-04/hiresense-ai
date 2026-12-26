@@ -1,0 +1,129 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Candidate Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <h2>Candidate Panel</h2>
+
+        <a href="{% url 'candidate_dashboard' %}"
+           class="active">
+            Dashboard
+        </a>
+
+        <span>My Profile</span>
+
+        <span>Browse Jobs</span>
+
+        <span>My Applications</span>
+
+        <span>Resume Analyzer</span>
+
+        <span>Skill Gap Analysis</span>
+
+        <span>AI Interview</span>
+
+    </aside>
+
+    <section class="dashboard-content">
+
+        <div class="dashboard-header">
+
+            <p class="tag">CANDIDATE DASHBOARD</p>
+
+            <h1>
+                Welcome, {{ user.first_name|default:user.username }}!
+            </h1>
+
+            <p>
+                Manage your career journey from one place.
+            </p>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <p>Applied Jobs</p>
+
+                <h2>0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Shortlisted</p>
+
+                <h2>0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Interviews</p>
+
+                <h2>0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Resume Match</p>
+
+                <h2>--</h2>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-panel">
+
+            <h2>Account Information</h2>
+
+            <p>
+                <strong>Name:</strong>
+                {{ user.get_full_name }}
+            </p>
+
+            <p>
+                <strong>Username:</strong>
+                {{ user.username }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ user.email }}
+            </p>
+
+            <p>
+                <strong>Role:</strong>
+                {{ user.get_role_display }}
+            </p>
+
+        </div>
+
+        <div class="dashboard-panel">
+
+            <h2>Recommended Jobs</h2>
+
+            <p>
+                Job recommendations will be available
+                after completing the job portal and
+                machine learning modules.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

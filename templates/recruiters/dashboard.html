@@ -1,0 +1,129 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Recruiter Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <h2>Recruiter Panel</h2>
+
+        <a href="{% url 'recruiter_dashboard' %}"
+           class="active">
+            Dashboard
+        </a>
+
+        <span>Company Profile</span>
+
+        <span>Post a Job</span>
+
+        <span>Manage Jobs</span>
+
+        <span>View Applicants</span>
+
+        <span>Shortlisted Candidates</span>
+
+        <span>Recruitment Analytics</span>
+
+    </aside>
+
+    <section class="dashboard-content">
+
+        <div class="dashboard-header">
+
+            <p class="tag">RECRUITER DASHBOARD</p>
+
+            <h1>
+                Welcome, {{ user.first_name|default:user.username }}!
+            </h1>
+
+            <p>
+                Manage your recruitment activities.
+            </p>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <p>Posted Jobs</p>
+
+                <h2>0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Active Jobs</p>
+
+                <h2>0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Total Applicants</p>
+
+                <h2>0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Shortlisted</p>
+
+                <h2>0</h2>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-panel">
+
+            <h2>Account Information</h2>
+
+            <p>
+                <strong>Name:</strong>
+                {{ user.get_full_name }}
+            </p>
+
+            <p>
+                <strong>Username:</strong>
+                {{ user.username }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ user.email }}
+            </p>
+
+            <p>
+                <strong>Role:</strong>
+                {{ user.get_role_display }}
+            </p>
+
+        </div>
+
+        <div class="dashboard-panel">
+
+            <h2>Recent Applications</h2>
+
+            <p>
+                Applications will appear here after
+                implementing job posting and
+                application management.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

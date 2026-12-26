@@ -1,0 +1,89 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Recruiter Registration
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <h1>Create Recruiter Account</h1>
+
+        <p class="subtitle">
+            Discover and hire the right talent.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+
+                        <p class="field-error">
+                            {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                    {% if field.help_text %}
+
+                        <div class="help-text">
+                            {{ field.help_text }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit"
+                    class="btn btn-full">
+
+                Create Recruiter Account
+
+            </button>
+
+        </form>
+
+        <p class="auth-bottom">
+
+            Already registered?
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+        </p>
+
+        <p class="auth-bottom">
+
+            Looking for a job?
+
+            <a href="{% url 'candidate_register' %}">
+                Register as Candidate
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

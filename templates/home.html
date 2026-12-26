@@ -1,79 +1,103 @@
 
-{% load static %}
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+{% block title %}
+    HireSense AI - Home
+{% endblock %}
 
-    <title>HireSense AI</title>
+{% block content %}
 
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
-</head>
-<body>
+<section class="hero">
 
-    <nav>
-        <h2>HireSense<span>AI</span></h2>
+    <p class="tag">
+        AI-POWERED RECRUITMENT PLATFORM
+    </p>
 
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#about">About</a>
+    <h1>
+        Find the Right Job.<br>
+        Build Your Future.
+    </h1>
+
+    <p class="hero-description">
+        Connect with recruiters, discover career
+        opportunities, analyze your resume and
+        prepare for interviews with AI.
+    </p>
+
+    <div class="hero-buttons">
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'dashboard_redirect' %}"
+               class="btn">
+                Go to Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'candidate_register' %}"
+               class="btn">
+                Join as Candidate
+            </a>
+
+            <a href="{% url 'recruiter_register' %}"
+               class="btn btn-outline">
+                Join as Recruiter
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>Smarter Recruitment Starts Here</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>AI Resume Analyzer</h3>
+
+            <p>
+                Identify your strengths and
+                discover missing skills.
+            </p>
+
+            <small>Coming soon</small>
+
         </div>
-    </nav>
 
-    <section class="hero" id="home">
+        <div class="card">
 
-        <p class="tag">AI-POWERED RECRUITMENT</p>
+            <h3>Smart Job Matching</h3>
 
-        <h1>Find the Right Job.<br>
-            Build Your Future.</h1>
+            <p>
+                Find relevant jobs based on
+                your qualifications.
+            </p>
 
-        <p>
-            Discover career opportunities, analyze your
-            resume and prepare for interviews with AI.
-        </p>
-
-        <a href="#features" class="btn">
-            Explore Features
-        </a>
-
-    </section>
-
-    <section class="features" id="features">
-
-        <h2>Smarter Recruitment Starts Here</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>AI Resume Analyzer</h3>
-                <p>Understand your resume strengths
-                   and identify missing skills.</p>
-            </div>
-
-            <div class="card">
-                <h3>Smart Job Matching</h3>
-                <p>Discover jobs relevant to your
-                   qualifications and skills.</p>
-            </div>
-
-            <div class="card">
-                <h3>AI Interview Assistant</h3>
-                <p>Prepare for interviews with
-                   personalized questions.</p>
-            </div>
+            <small>Coming soon</small>
 
         </div>
 
-    </section>
+        <div class="card">
 
-    <footer id="about">
-        <p>HireSense AI | Intelligent Recruitment Platform</p>
-    </footer>
+            <h3>AI Interview Assistant</h3>
 
-</body>
-</html>
+            <p>
+                Prepare for interviews using
+                personalized AI questions.
+            </p>
+
+            <small>Coming soon</small>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

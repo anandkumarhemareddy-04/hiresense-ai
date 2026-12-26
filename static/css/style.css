@@ -1,4 +1,8 @@
 
+/* =========================
+   GLOBAL STYLES
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,83 +11,171 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f8fafc;
+    background: #f1f5f9;
     color: #172033;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-nav {
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    color: #2563eb;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+    background: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 20px;
-    padding: 22px 8%;
-    background: white;
+    padding: 20px 6%;
     border-bottom: 1px solid #e2e8f0;
 }
 
-nav h2 {
-    font-size: 26px;
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #172033;
 }
 
-nav span {
+.logo span {
     color: #2563eb;
 }
 
 .nav-links {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
 }
 
 .nav-links a {
-    text-decoration: none;
     color: #334155;
+    font-size: 15px;
 }
 
-.hero {
-    text-align: center;
-    padding: 100px 20px;
-    background: linear-gradient(
-        135deg, #eff6ff, #eef2ff
-    );
-}
-
-.tag {
+.nav-links a:hover {
     color: #2563eb;
+}
+
+.nav-user {
     font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    color: #64748b;
 }
 
-.hero h1 {
-    font-size: clamp(32px, 5vw, 56px);
-    margin: 25px 0;
-    line-height: 1.2;
-}
 
-.hero p {
-    max-width: 650px;
-    margin: 15px auto;
-    line-height: 1.7;
-}
+/* =========================
+   BUTTONS
+========================= */
 
 .btn {
     display: inline-block;
-    margin-top: 25px;
-    padding: 15px 30px;
     background: #2563eb;
     color: white;
-    border-radius: 8px;
-    text-decoration: none;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-links .btn {
+    color: white;
 }
 
 .btn:hover {
     background: #1d4ed8;
 }
 
-.features {
-    padding: 60px 8%;
+.btn-outline {
+    background: transparent;
+    border: 2px solid #2563eb;
+    color: #2563eb;
+}
+
+.btn-outline:hover {
+    background: #dbeafe;
+}
+
+.btn-danger {
+    background: #dc2626;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   HOMEPAGE
+========================= */
+
+.hero {
     text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #e0e7ff
+    );
+}
+
+.tag {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero-description {
+    max-width: 650px;
+    margin: 20px auto;
+    color: #64748b;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.features {
+    text-align: center;
+    padding: 60px 6%;
 }
 
 .cards {
@@ -95,13 +187,12 @@ nav span {
 }
 
 .card {
+    background: white;
     flex: 1 1 240px;
     max-width: 360px;
-    background: white;
     padding: 30px;
-    border-radius: 12px;
     border: 1px solid #e2e8f0;
-    box-shadow: 0 5px 20px #00000008;
+    border-radius: 12px;
 }
 
 .card h3 {
@@ -111,12 +202,283 @@ nav span {
 
 .card p {
     color: #64748b;
+    line-height: 1.7;
+}
+
+.card small {
+    display: inline-block;
+    margin-top: 15px;
+    color: #64748b;
+}
+
+
+/* =========================
+   REGISTRATION AND LOGIN
+========================= */
+
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    min-height: 75vh;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 30px #0000000a;
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 15px;
+    background: #ffffff;
+}
+
+.form-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.help-text {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 7px;
     line-height: 1.6;
 }
 
+.help-text ul {
+    padding-left: 18px;
+}
+
+.field-error,
+.errorlist {
+    color: #dc2626;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+.errorlist {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.auth-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.auth-bottom a {
+    font-weight: bold;
+}
+
+.login-card {
+    max-width: 440px;
+}
+
+.register-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+
+/* =========================
+   DJANGO MESSAGES
+========================= */
+
+.messages-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.message {
+    padding: 14px 20px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+
+/* =========================
+   DASHBOARD LAYOUT
+========================= */
+
+.dashboard-layout {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 80vh;
+}
+
+.sidebar {
+    flex: 1 1 220px;
+    background: #172033;
+    padding: 25px 18px;
+}
+
+.sidebar h2 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.sidebar a,
+.sidebar span {
+    display: block;
+    color: #94a3b8;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar .active {
+    background: #2563eb;
+    color: white;
+}
+
+.sidebar span {
+    cursor: default;
+}
+
+.dashboard-content {
+    flex: 5 1 500px;
+    min-width: 0;
+    padding: 30px;
+}
+
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.dashboard-header .tag {
+    color: #2563eb;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    font-size: 32px;
+    margin-top: 12px;
+}
+
+.dashboard-panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.dashboard-panel h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.dashboard-panel p {
+    margin-bottom: 12px;
+    color: #64748b;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-panel strong {
+    color: #172033;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
 footer {
     background: #172033;
-    color: white;
-    text-align: center;
+    color: #cbd5e1;
     padding: 25px;
+    text-align: center;
+    font-size: 14px;
 }
