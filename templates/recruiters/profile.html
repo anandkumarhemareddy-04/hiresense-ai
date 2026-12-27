@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Company Profile
+{% endblock %}
+
+{% block content %}
+
+<section class="page-container">
+
+    <div class="page-header">
+
+        <h1>Company and Recruiter Profile</h1>
+
+        <a href="{% url 'recruiter_dashboard' %}"
+           class="btn btn-outline">
+            Dashboard
+        </a>
+
+    </div>
+
+    <div class="content-card">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <h2>Company Information</h2>
+
+            {% include 'includes/form_fields.html' with form=company_form %}
+
+            <hr>
+
+            <h2>Recruiter Information</h2>
+
+            {% include 'includes/form_fields.html' with form=recruiter_form %}
+
+            <button type="submit"
+                    class="btn btn-full">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

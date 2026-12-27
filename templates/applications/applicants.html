@@ -1,0 +1,122 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Job Applicants
+{% endblock %}
+
+{% block content %}
+
+<section class="page-container">
+
+    <div class="page-header">
+
+        <h1>Applicants for {{ job.title }}</h1>
+
+        <a href="{% url 'manage_jobs' %}"
+           class="btn btn-outline">
+            Manage Jobs
+        </a>
+
+    </div>
+
+    <div class="job-grid">
+
+        {% for application in applications %}
+
+            <article class="job-card">
+
+                <h2>
+                    {{ application.candidate.user.get_full_name }}
+                </h2>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ application.candidate.user.email }}
+                </p>
+
+                <p>
+                    <strong>Education:</strong>
+                    {{ application.candidate.education }}
+                </p>
+
+                <p>
+                    <strong>Experience:</strong>
+                    {{ application.candidate.experience }} years
+                </p>
+
+                <p>
+                    <strong>Skills:</strong>
+                    {{ application.candidate.skills }}
+                </p>
+
+                <p>
+                    <strong>Applied:</strong>
+                    {{ application.applied_date|date:"d M Y" }}
+                </p>
+
+                <p>
+
+                    <span class="status status-{{ application.status }}">
+                        {{ application.get_status_display }}
+                    </span>
+
+                </p>
+
+                {% if application.candidate.resume %}
+
+                    <a href="{% url 'applicant_resume' application.pk %}"
+                       class="btn btn-outline">
+                        Download Resume
+                    </a>
+
+                {% endif %}
+
+                <form method="POST"
+                      action="{% url 'update_status' application.pk %}"
+                      class="status-form">
+
+                    {% csrf_token %}
+
+                    <label for="status-{{ application.pk }}">
+                        Change Status
+                    </label>
+
+                    <select name="status"
+                            id="status-{{ application.pk }}">
+
+                        {% for value, label in statuses %}
+
+                            <option value="{{ value }}"
+                                {% if application.status == value %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ label }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <button type="submit" class="btn">
+                        Update Status
+                    </button>
+
+                </form>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+                No applicants for this job yet.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

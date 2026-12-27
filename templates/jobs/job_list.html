@@ -1,0 +1,117 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Browse Jobs
+{% endblock %}
+
+{% block content %}
+
+<section class="page-container">
+
+    <div class="page-header">
+
+        <h1>Find Your Next Opportunity</h1>
+
+        <a href="{% url 'candidate_dashboard' %}"
+           class="btn btn-outline">
+            Dashboard
+        </a>
+
+    </div>
+
+    <form method="GET" class="search-form">
+
+        <input
+            type="search"
+            name="q"
+            value="{{ query }}"
+            placeholder="Job title, skill, company or location"
+            aria-label="Search jobs"
+        >
+
+        <select name="job_type"
+                aria-label="Job type">
+
+            <option value="">All Job Types</option>
+
+            {% for value, label in job_types %}
+
+                <option value="{{ value }}"
+                    {% if selected_type == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit" class="btn">
+            Search
+        </button>
+
+        <a href="{% url 'job_list' %}"
+           class="btn btn-outline">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="job-grid">
+
+        {% for job in jobs %}
+
+            <article class="job-card">
+
+                <span class="status status-applied">
+                    {{ job.get_job_type_display }}
+                </span>
+
+                <h2>{{ job.title }}</h2>
+
+                <p>{{ job.recruiter.company.name }}</p>
+
+                <p>
+                    Location: {{ job.location }}
+                </p>
+
+                <p>
+                    Experience:
+                    {{ job.experience_required }} years
+                </p>
+
+                <p class="job-skills">
+                    {{ job.required_skills|truncatechars:120 }}
+                </p>
+
+                <p>
+                    Apply before: {{ job.deadline }}
+                </p>
+
+                <a href="{% url 'job_detail' job.pk %}"
+                   class="btn">
+                    View Job
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <h2>No matching jobs found</h2>
+
+                <p>Try another search or job type.</p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

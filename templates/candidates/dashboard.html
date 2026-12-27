@@ -18,17 +18,23 @@
             Dashboard
         </a>
 
-        <span>My Profile</span>
+        <a href="{% url 'candidate_profile' %}">
+            My Profile
+        </a>
 
-        <span>Browse Jobs</span>
+        <a href="{% url 'job_list' %}">
+            Browse Jobs
+        </a>
 
-        <span>My Applications</span>
+        <a href="{% url 'my_applications' %}">
+            My Applications
+        </a>
 
-        <span>Resume Analyzer</span>
+        <span>Resume Analyzer — Coming Soon</span>
 
-        <span>Skill Gap Analysis</span>
+        <span>Skill Gap Analysis — Coming Soon</span>
 
-        <span>AI Interview</span>
+        <span>AI Interview — Coming Soon</span>
 
     </aside>
 
@@ -36,17 +42,31 @@
 
         <div class="dashboard-header">
 
-            <p class="tag">CANDIDATE DASHBOARD</p>
-
             <h1>
                 Welcome, {{ user.first_name|default:user.username }}!
             </h1>
 
-            <p>
-                Manage your career journey from one place.
-            </p>
+            <p>Manage your career journey.</p>
 
         </div>
+
+        {% if not profile or not profile.resume %}
+
+            <div class="notice">
+
+                <p>
+                    Complete your profile and upload
+                    a resume before applying for jobs.
+                </p>
+
+                <a href="{% url 'candidate_profile' %}"
+                   class="btn">
+                    Complete Profile
+                </a>
+
+            </div>
+
+        {% endif %}
 
         <div class="stats-grid">
 
@@ -54,7 +74,7 @@
 
                 <p>Applied Jobs</p>
 
-                <h2>0</h2>
+                <h2>{{ total_applications }}</h2>
 
             </div>
 
@@ -62,7 +82,7 @@
 
                 <p>Shortlisted</p>
 
-                <h2>0</h2>
+                <h2>{{ shortlisted }}</h2>
 
             </div>
 
@@ -70,15 +90,15 @@
 
                 <p>Interviews</p>
 
-                <h2>0</h2>
+                <h2>{{ interviews }}</h2>
 
             </div>
 
             <div class="stat-card">
 
-                <p>Resume Match</p>
+                <p>Selected</p>
 
-                <h2>--</h2>
+                <h2>{{ selected }}</h2>
 
             </div>
 
@@ -94,31 +114,61 @@
             </p>
 
             <p>
-                <strong>Username:</strong>
-                {{ user.username }}
-            </p>
-
-            <p>
                 <strong>Email:</strong>
                 {{ user.email }}
             </p>
 
-            <p>
-                <strong>Role:</strong>
-                {{ user.get_role_display }}
-            </p>
+            {% if profile %}
+
+                <p>
+                    <strong>Skills:</strong>
+                    {{ profile.skills }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ profile.location }}
+                </p>
+
+            {% endif %}
+
+            <a href="{% url 'candidate_profile' %}">
+                Edit Profile
+            </a>
 
         </div>
 
         <div class="dashboard-panel">
 
-            <h2>Recommended Jobs</h2>
+            <h2>Recent Applications</h2>
 
-            <p>
-                Job recommendations will be available
-                after completing the job portal and
-                machine learning modules.
-            </p>
+            {% for application in recent_applications %}
+
+                <div class="activity-row">
+
+                    <a href="{% url 'job_detail' application.job.pk %}">
+
+                        {{ application.job.title }}
+
+                    </a>
+
+                    <span class="status status-{{ application.status }}">
+
+                        {{ application.get_status_display }}
+
+                    </span>
+
+                </div>
+
+            {% empty %}
+
+                <p>No applications submitted yet.</p>
+
+            {% endfor %}
+
+            <a href="{% url 'my_applications' %}">
+                View All Applications
+            </a>
 
         </div>
 

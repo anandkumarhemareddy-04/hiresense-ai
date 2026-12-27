@@ -482,3 +482,329 @@ footer {
     text-align: center;
     font-size: 14px;
 }
+
+
+/* =========================
+   PHASE 3 - PAGE LAYOUT
+========================= */
+
+.page-container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    color: #172033;
+}
+
+.content-card {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.content-card h1,
+.content-card h2 {
+    margin: 15px 0;
+}
+
+.content-card p {
+    margin-bottom: 12px;
+}
+
+.content-card hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+.muted {
+    color: #64748b;
+}
+
+
+/* =========================
+   PROFILE AND JOB FORMS
+========================= */
+
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.form-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+}
+
+.form-group input[type="file"] {
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+}
+
+.resume-box {
+    background: #eff6ff;
+    padding: 18px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+
+/* =========================
+   JOB SEARCH
+========================= */
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 28px;
+}
+
+.search-form input {
+    flex: 3 1 220px;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.search-form select {
+    flex: 1 1 150px;
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    font: inherit;
+}
+
+
+/* =========================
+   JOB CARDS
+========================= */
+
+.job-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.job-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000005;
+    overflow-wrap: anywhere;
+}
+
+.job-card h2 {
+    color: #172033;
+    font-size: 21px;
+    margin: 15px 0;
+}
+
+.job-card p {
+    color: #64748b;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.job-skills {
+    background: #f1f5f9;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.empty-state {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 35px;
+    text-align: center;
+    color: #64748b;
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 17px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.data-table th {
+    background: #172033;
+    color: white;
+    font-size: 14px;
+}
+
+.data-table td {
+    color: #334155;
+    font-size: 14px;
+}
+
+.data-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+
+/* =========================
+   APPLICATION STATUS
+========================= */
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.status-applied {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-under_review {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-shortlisted {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.status-interview {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.status-selected {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+}
+
+.status-form select {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+
+/* =========================
+   DASHBOARD UPDATES
+========================= */
+
+.notice {
+    padding: 20px;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.notice p {
+    margin-bottom: 12px;
+}
+
+.activity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.activity-row p {
+    margin: 5px 0;
+}

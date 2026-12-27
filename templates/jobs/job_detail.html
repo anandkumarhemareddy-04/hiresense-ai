@@ -1,0 +1,109 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ job.title }}
+{% endblock %}
+
+{% block content %}
+
+<section class="page-container">
+
+    <a href="{% url 'job_list' %}">
+        &larr; Browse Jobs
+    </a>
+
+    <div class="content-card">
+
+        <span class="status status-applied">
+            {{ job.get_job_type_display }}
+        </span>
+
+        <h1>{{ job.title }}</h1>
+
+        <p class="muted">
+            {{ job.recruiter.company.name }}
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ job.location }}
+        </p>
+
+        <p>
+            <strong>Experience:</strong>
+            {{ job.experience_required }} years
+        </p>
+
+        <p>
+            <strong>Annual Salary (INR):</strong>
+
+            {{ job.salary_min|default_if_none:"Not specified" }}
+
+            -
+
+            {{ job.salary_max|default_if_none:"Not specified" }}
+        </p>
+
+        <p>
+            <strong>Deadline:</strong>
+            {{ job.deadline }}
+        </p>
+
+        <hr>
+
+        <h2>Job Description</h2>
+
+        <div>
+            {{ job.description|linebreaksbr }}
+        </div>
+
+        <h2>Required Skills</h2>
+
+        <div>
+            {{ job.required_skills|linebreaksbr }}
+        </div>
+
+        <hr>
+
+        {% if has_applied %}
+
+            <span class="status status-selected">
+                Already Applied
+            </span>
+
+            <a href="{% url 'my_applications' %}">
+                Track Application
+            </a>
+
+        {% elif job.is_open %}
+
+            <p class="muted">
+                By applying, you share your candidate
+                profile and resume with this recruiter.
+            </p>
+
+            <form method="POST"
+                  action="{% url 'apply_job' job.pk %}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn">
+                    Apply Now
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <span class="status status-rejected">
+                Applications Closed
+            </span>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Manage Jobs
+{% endblock %}
+
+{% block content %}
+
+<section class="page-container">
+
+    <div class="page-header">
+
+        <h1>Manage Jobs</h1>
+
+        <a href="{% url 'create_job' %}"
+           class="btn">
+            + Post a Job
+        </a>
+
+    </div>
+
+    <div class="job-grid">
+
+        {% for job in jobs %}
+
+            <article class="job-card">
+
+                {% if job.is_open %}
+
+                    <span class="status status-selected">
+                        Active
+                    </span>
+
+                {% else %}
+
+                    <span class="status status-rejected">
+                        Closed
+                    </span>
+
+                {% endif %}
+
+                <h2>{{ job.title }}</h2>
+
+                <p>{{ job.recruiter.company.name }}</p>
+
+                <p>{{ job.location }} |
+                   {{ job.get_job_type_display }}</p>
+
+                <p>
+                    Deadline: {{ job.deadline }}
+                </p>
+
+                <p>
+                    Applicants: {{ job.application_count }}
+                </p>
+
+                <div class="actions">
+
+                    <a href="{% url 'edit_job' job.pk %}"
+                       class="btn btn-outline">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'job_applicants' job.pk %}"
+                       class="btn">
+                        View Applicants
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'delete_job' job.pk %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <h2>No jobs posted yet</h2>
+
+                <p>Create your first job listing.</p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
