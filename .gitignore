@@ -9,6 +9,8 @@ __pycache__/
 
 # Environment variables
 .env
+.env.*
+!.env.example
 
 # Django
 db.sqlite3
@@ -25,8 +27,3 @@ staticfiles/
 # Testing
 .pytest_cache/
 .coverage
-
-media/
-.env
-venv/
-__pycache__/
